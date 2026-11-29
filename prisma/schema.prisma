@@ -1,0 +1,135 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionStatus {
+  COMPLETED
+  PENDING
+  FAILED
+}
+
+enum ReconciliationStatus {
+  MATCHED
+  UNMATCHED
+  NEEDS_REVIEW
+}
+
+enum ReviewState {
+  OPEN
+  RESOLVED
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  CREDIT
+}
+
+enum AccountConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  NEEDS_ATTENTION
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts       FinancialAccount[]
+  reviewHistory  ReviewHistory[]
+
+  @@map("users")
+}
+
+model FinancialAccount {
+  id                  String                 @id @default(cuid())
+  userId              String
+  name                String
+  institution         String
+  accountType         AccountType
+  accountNumberLast4  String
+  balance             Decimal                @db.Decimal(19, 4)
+  currency            String                 @default("USD")
+  connectionStatus    AccountConnectionStatus @default(DISCONNECTED)
+  lastSyncedAt        DateTime?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  user                  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions          Transaction[]
+  reconciliationRecords ReconciliationRecord[]
+
+  @@index([userId])
+  @@unique([id, userId])
+  @@map("financial_accounts")
+}
+
+model Transaction {
+  id          String            @id @default(cuid())
+  accountId   String
+  merchant    String?
+  description String
+  date        DateTime
+  amount      Decimal           @db.Decimal(19, 4)
+  currency    String            @default("USD")
+  status      TransactionStatus @default(COMPLETED)
+  externalId  String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  account                FinancialAccount       @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  reconciliationRecords  ReconciliationRecord[]
+
+  @@index([accountId, date])
+  @@index([accountId, status])
+  @@unique([accountId, externalId])
+  @@map("transactions")
+}
+
+model ReconciliationRecord {
+  id            String               @id @default(cuid())
+  accountId     String
+  transactionId String?
+  expectedAmount Decimal?            @db.Decimal(19, 4)
+  currency      String               @default("USD")
+  status        ReconciliationStatus
+  reviewState   ReviewState?
+  notes         String?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  account     FinancialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transaction Transaction?     @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  reviewHistory ReviewHistory[]
+
+  @@index([accountId, status])
+  @@index([accountId, reviewState])
+  @@index([transactionId])
+  @@map("reconciliation_records")
+}
+
+model ReviewHistory {
+  id                     String      @id @default(cuid())
+  reconciliationRecordId String
+  actorId                String
+  previousState          ReviewState?
+  newState               ReviewState
+  note                   String?
+  createdAt              DateTime    @default(now())
+
+  reconciliationRecord ReconciliationRecord @relation(fields: [reconciliationRecordId], references: [id], onDelete: Restrict)
+  actor                 User                 @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([reconciliationRecordId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("review_history")
+}
