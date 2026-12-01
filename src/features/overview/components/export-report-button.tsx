@@ -7,7 +7,19 @@ import { exportTransactions } from "@/features/transactions/utils/export-transac
 export function ExportReportButton() {
   const handleExport = () => {
     const csv = exportTransactions(mockTransactions);
-    console.log(csv);
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    document.body.appendChild(link);
+    link.href = url;
+    link.download = "transactions.csv";
+    link.click();
+    link.remove();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
   };
   return (
     <Button type="button" onClick={handleExport}>

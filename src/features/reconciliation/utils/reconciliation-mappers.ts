@@ -1,16 +1,13 @@
-import type { ReconciliationRecord } from "../data/reconciliation";
+import type {
+  ReconciliationRecord,
+  ReconciliationViewItem,
+} from "../data/reconciliation";
 
 type TransactionLookupItem = {
   id: string;
   description: string;
   date: string;
   amount: number;
-};
-
-export type ReconciliationViewItem = ReconciliationRecord & {
-  description: string;
-  transactionDate: string;
-  observedAmount: number | null;
 };
 
 export function createTransactionLookup(

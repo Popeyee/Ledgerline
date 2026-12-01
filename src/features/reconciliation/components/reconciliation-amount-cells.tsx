@@ -1,7 +1,7 @@
 import { formatCurrency } from "@/lib/formatters";
 
-import type { ReconciliationViewItem } from "../utils/reconciliation-mappers";
 import { getReconciliationDifference } from "../utils/reconciliation-calculations";
+import { ReconciliationViewItem } from "../data/reconciliation";
 
 type AmountCellProps = {
   amount: number | null;
@@ -38,10 +38,10 @@ export function DifferenceCell({ item }: DifferenceCellProps) {
   return (
     <span
       className={`whitespace-nowrap font-medium tabular-nums ${
-        difference > 0 ? "text-red-600" : "text-emerald-700"
+        difference < 0 ? "text-red-600" : "text-emerald-700"
       }`}
     >
-      {difference > 0 ? "+" : ""}
+      {/* {difference > 0 ? "+" : ""} */}
       {formatCurrency(difference)}
     </span>
   );

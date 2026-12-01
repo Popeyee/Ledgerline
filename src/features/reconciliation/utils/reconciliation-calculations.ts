@@ -1,4 +1,5 @@
-import type { ReconciliationViewItem } from "./reconciliation-mappers";
+import { ReconciliationViewItem } from "../data/reconciliation";
+
 export type ReconciliationSummaryCounts = {
   matchedCount: number;
   unmatchedCount: number;
@@ -17,8 +18,9 @@ export function getReconciliationDifference(
   if (item.expectedAmount === null || item.observedAmount === null) {
     return null;
   }
+  if (item.observedAmount > 0) return item.observedAmount - item.expectedAmount;
 
-  return item.observedAmount - item.expectedAmount;
+  return item.observedAmount + item.expectedAmount;
 }
 
 export type ReconciliationSummaryInput = Pick<

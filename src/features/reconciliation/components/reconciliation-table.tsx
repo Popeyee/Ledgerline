@@ -12,7 +12,7 @@ import { formatDate } from "@/lib/formatters";
 import { AmountCell, DifferenceCell } from "./reconciliation-amount-cells";
 import { ReconciliationStatusBadge } from "./reconciliation-status-badge";
 
-import type { ReconciliationViewItem } from "../utils/reconciliation-mappers";
+import { ReconciliationViewItem } from "../data/reconciliation";
 import { ListSortAscending, ListSortDescending } from "lucide-react";
 
 type ReconciliationTableProps = {

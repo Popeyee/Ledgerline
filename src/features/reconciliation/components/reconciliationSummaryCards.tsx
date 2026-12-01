@@ -1,5 +1,4 @@
 import React from "react";
-import { ReconciliationSummary } from "./ReconciliationSummary";
 import {
   AlertCircle,
   CheckCircle2,
@@ -7,6 +6,7 @@ import {
   GitCompareArrows,
 } from "lucide-react";
 import type { ReconciliationSummaryCounts } from "../utils/reconciliation-calculations";
+import { ReconciliationSummary } from "./reconciliationSummary";
 
 type ReconciliationSummaryCardsProps = ReconciliationSummaryCounts & {
   itemsLength: number;
