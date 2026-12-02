@@ -1,5 +1,3 @@
-import Error from "next/error";
-
 export type StatusFilter = "All" | TransactionStatus;
 
 export type TransactionStatus = "Completed" | "Pending" | "Failed";
@@ -27,7 +25,7 @@ export type TransactionsTableProps = {
 };
 
 export type TransactionsOverviewProps = {
-  transactions: Transaction[];
+  transactions: PaginatedTransactionsResult;
 };
 
 export type TransactionsFiltersProps = {
@@ -37,4 +35,32 @@ export type TransactionsFiltersProps = {
   onSearchChange: (value: string) => void;
   onStatusChange: (value: StatusFilter) => void;
   onClearFilters: () => void;
+};
+
+export type CalculateOffsetParams = {
+  page: number;
+  pageSize: number;
+};
+
+export type CalculateTotalPagesParams = {
+  totalTransactions: number;
+  pageSize: number;
+};
+
+export type PaginationMetadata = {
+  page: number;
+  pageSize: number;
+  totalTransactions: number;
+  totalPages: number;
+  offset: number;
+};
+
+export type PaginatedTransactionsResult = {
+  data: Transaction[];
+  pagination: PaginationMetadata;
+};
+
+export type GetTransactionParams = {
+  page: number;
+  pageSize: number;
 };

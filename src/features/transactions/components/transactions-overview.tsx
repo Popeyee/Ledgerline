@@ -11,7 +11,7 @@ const TransactionsOverview = ({ transactions }: TransactionsOverviewProps) => {
     string | null
   >(null);
 
-  const selectedTransaction = transactions.find(
+  const selectedTransaction = transactions.data.find(
     (trsx) => trsx.id === selectedTransactionId,
   );
 
@@ -29,7 +29,7 @@ const TransactionsOverview = ({ transactions }: TransactionsOverviewProps) => {
 
       <Suspense fallback={<LoadingPage />}>
         <TransactionsTable
-          transactions={transactions}
+          transactions={transactions.data}
           onClickTransaction={handleOnClickTransaction}
         />
       </Suspense>

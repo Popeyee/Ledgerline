@@ -170,7 +170,13 @@ export function TransactionsTable({
                     <TableCell>
                       <TransactionStatusBadge status={transaction.status} />
                     </TableCell>
-                    <TableCell className="text-right font-medium tabular-nums">
+                    <TableCell
+                      className={`text-right font-medium tabular-nums ${
+                        transaction.amount > 0
+                          ? "text-green-600"
+                          : "text-red-600"
+                      }`}
+                    >
                       {formatCurrency(transaction.amount, transaction.currency)}
                     </TableCell>
                   </TableRow>
