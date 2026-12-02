@@ -1,5 +1,5 @@
 import type { FinancialAccount } from "@/features/accounts/data/accounts";
-import type { Transaction } from "@/features/transactions/data/transactions";
+import { Transaction } from "@/features/transactions/types/transactionTypes";
 
 export function calculateTotalBalance(accounts: FinancialAccount[]) {
   return accounts.reduce((total, account) => total + account.balance, 0);

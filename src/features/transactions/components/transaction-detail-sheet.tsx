@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { TransactionStatusBadge } from "./transaction-status-badge";
-import type { Transaction } from "../data/transactions";
 import { formatCurrency, formatDate } from "@/lib/formatters";
+import { Transaction } from "../types/transactionTypes";
 
 type TransactionDetailSheetProps = {
   transaction: Transaction | null;

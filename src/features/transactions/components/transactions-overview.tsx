@@ -1,16 +1,17 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
+import { Suspense, useState } from "react";
 import { TransactionsTable } from "./transactions-table";
 import TransactionDetailSheet from "./transaction-detail-sheet";
-import { mockTransactions } from "../data/transactions";
+import type { TransactionsOverviewProps } from "../types/transactionTypes";
+import LoadingPage from "@/app/(dashboard)/transactions/loading";
 
-const TransactionsOverview = () => {
+const TransactionsOverview = ({ transactions }: TransactionsOverviewProps) => {
   const [selectedTransactionId, setSelectedTransactionId] = useState<
     string | null
   >(null);
 
-  const selectedTransaction = mockTransactions.find(
+  const selectedTransaction = transactions.find(
     (trsx) => trsx.id === selectedTransactionId,
   );
 
@@ -26,14 +27,11 @@ const TransactionsOverview = () => {
         </p>
       </div>
 
-      <Suspense
-        fallback={
-          <div className="rounded-lg border p-6 text-sm text-muted-foreground">
-            Loading transactions...
-          </div>
-        }
-      >
-        <TransactionsTable onClickTransaction={handleOnClickTransaction} />
+      <Suspense fallback={<LoadingPage />}>
+        <TransactionsTable
+          transactions={transactions}
+          onClickTransaction={handleOnClickTransaction}
+        />
       </Suspense>
 
       <TransactionDetailSheet

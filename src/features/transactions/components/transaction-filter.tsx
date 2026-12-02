@@ -7,16 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { StatusFilter } from "../types/transaction-filters";
-
-type TransactionsFiltersProps = {
-  searchInput: string;
-  statusFilter: StatusFilter;
-  hasActiveFilters: boolean;
-  onSearchChange: (value: string) => void;
-  onStatusChange: (value: StatusFilter) => void;
-  onClearFilters: () => void;
-};
+import { TransactionsFiltersProps } from "../types/transactionTypes";
 
 const TransactionFilter = ({
   searchInput,

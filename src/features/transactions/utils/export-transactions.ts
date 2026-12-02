@@ -1,4 +1,4 @@
-import type { Transaction } from "../data/transactions";
+import { Transaction } from "../types/transactionTypes";
 
 function escapeCsvValue(value: string | number | null): string {
   if (value == null) return "";

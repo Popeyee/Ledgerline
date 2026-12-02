@@ -1,5 +1,5 @@
+import { ReconciliationViewItem } from "../data/reconciliation";
 import { getReconciliationDifference } from "./reconciliation-calculations";
-import { ReconciliationViewItem } from "./reconciliation-mappers";
 
 type SortReconciliationItemsProps = {
   items: ReconciliationViewItem[];

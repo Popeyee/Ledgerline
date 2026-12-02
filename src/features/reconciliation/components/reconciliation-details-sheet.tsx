@@ -15,8 +15,8 @@ import { formatDate } from "@/lib/formatters";
 import { AmountCell, DifferenceCell } from "./reconciliation-amount-cells";
 import { ReconciliationStatusBadge } from "./reconciliation-status-badge";
 
-import type { ReconciliationViewItem } from "../utils/reconciliation-mappers";
 import { Button } from "@/components/ui/button";
+import { ReconciliationViewItem } from "../data/reconciliation";
 
 type ReconciliationDetailsSheetProps = {
   item: ReconciliationViewItem | null;

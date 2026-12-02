@@ -1,5 +1,4 @@
-import type { Transaction } from "../data/transactions";
-import type { StatusFilter } from "../types/transaction-filters";
+import type { StatusFilter, Transaction } from "../types/transactionTypes";
 
 type FilterTransactionsProps = {
   transactions: Transaction[];

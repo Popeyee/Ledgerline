@@ -1,8 +1,7 @@
 import { useRouter } from "next/navigation";
-import { StatusFilter } from "../types/transaction-filters";
+import { StatusFilter, TransactionStatus } from "../types/transactionTypes";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { TransactionStatus } from "../data/transactions";
 
 function isValidStatus(value: string | null): value is TransactionStatus {
   return value === "Completed" || value === "Pending" || value === "Failed";

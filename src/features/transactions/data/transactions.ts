@@ -1,15 +1,4 @@
-export type TransactionStatus = "Completed" | "Pending" | "Failed";
-
-export type Transaction = {
-  id: string;
-  accountId: string;
-  merchant: string | null;
-  description: string;
-  date: string;
-  amount: number;
-  currency: "USD";
-  status: TransactionStatus;
-};
+import type { Transaction } from "../types/transactionTypes";
 
 export const mockTransactions: Transaction[] = [
   {
@@ -88,7 +77,7 @@ export const mockTransactions: Transaction[] = [
     merchant: "External account",
     description: "External bank transfer",
     date: "2026-10-03",
-    amount: 450,
+    amount: 45000,
     currency: "USD",
     status: "Completed",
   },

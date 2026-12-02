@@ -1,4 +1,4 @@
-import type { TransactionStatus } from "@/features/transactions/data/transactions";
+import type { TransactionStatus } from "@/features/transactions/types/transactionTypes";
 
 type TransactionStatusBadgeProps = {
   status: TransactionStatus;

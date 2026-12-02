@@ -1,9 +1,8 @@
+import { ReconciliationViewItem } from "../data/reconciliation";
 import type {
   ReviewFilter,
   StatusFilter,
 } from "../types/reconciliation-filters";
-
-import type { ReconciliationViewItem } from "./reconciliation-mappers";
 
 type FilterReconciliationItemsParams = {
   items: ReconciliationViewItem[];

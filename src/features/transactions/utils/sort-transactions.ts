@@ -1,4 +1,4 @@
-import { Transaction } from "../data/transactions";
+import { Transaction } from "../types/transactionTypes";
 
 type SortTransactionsProps = {
   items: Transaction[];
