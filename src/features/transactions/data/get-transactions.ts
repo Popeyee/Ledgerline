@@ -1,20 +1,40 @@
 import type {
-  GetTransactionParams,
+  GetTransactionsParams,
   PaginatedTransactionsResult,
 } from "../types/transactionTypes";
+import { filterTransactions } from "../utils/filter-transactions";
 import { calculateOffset, calculateTotalPages } from "../utils/pagination";
+import { sortTransactions } from "../utils/sort-transactions";
 import { mockTransactions } from "./transactions";
 
 export async function getTransactions({
   page,
   pageSize,
-}: GetTransactionParams): Promise<PaginatedTransactionsResult> {
-  const totalTransactions = mockTransactions.length;
+  urlSearch,
+  statusFilter,
+  sortBy,
+  direction,
+}: GetTransactionsParams): Promise<PaginatedTransactionsResult> {
+  //
+  const filteredTransactions = filterTransactions({
+    transactions: mockTransactions,
+    urlSearch,
+    statusFilter,
+  });
+  const sortedTransactions = sortTransactions({
+    items: filteredTransactions,
+    sortBy,
+    direction,
+  });
+  const totalTransactions = filteredTransactions.length;
+
   const totalPages = calculateTotalPages({
     totalTransactions,
     pageSize,
   });
+
   const offset = calculateOffset({ page, pageSize });
+
   const pagination = {
     page,
     pageSize,
@@ -24,7 +44,7 @@ export async function getTransactions({
   };
 
   return {
-    data: mockTransactions.slice(offset, pageSize * page),
+    data: sortedTransactions.slice(offset, pageSize * page),
     pagination,
   };
 }

@@ -12,10 +12,7 @@ import { formatCurrency, formatDate } from "@/lib/formatters";
 import { TransactionStatusBadge } from "./transaction-status-badge";
 import TransactionFilter from "./transaction-filter";
 import { useTransactionFilters } from "../hooks/use-transaction-filters";
-import { filterTransactions } from "../utils/filter-transactions";
-import { sortTransactions } from "../utils/sort-transactions";
 import { ListSortAscending, ListSortDescending } from "lucide-react";
-import { useState } from "react";
 import { TransactionsTableProps } from "../types/transactionTypes";
 
 export function TransactionsTable({
@@ -24,41 +21,20 @@ export function TransactionsTable({
 }: TransactionsTableProps) {
   //
 
-  const [sortBy, setSortBy] = useState<"date" | "amount">("date");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
-
   const {
     searchInput,
     statusFilter,
     urlSearch,
+    sortBy,
+    sortDirection,
     handleSearchChange,
     handleStatusChange,
     handleClearFilters,
+    handleSortChange,
   } = useTransactionFilters();
 
   const hasActiveFilters =
     urlSearch.trim().length > 0 || statusFilter !== "All";
-
-  const filteredTransactions = filterTransactions({
-    transactions,
-    urlSearch,
-    statusFilter,
-  });
-
-  const sortedTransactions = sortTransactions({
-    items: filteredTransactions,
-    sortBy,
-    direction: sortDirection,
-  });
-
-  const handleClickSort = (value: "date" | "amount") => {
-    if (sortBy === value) {
-      setSortDirection((currValue) => (currValue === "asc" ? "desc" : "asc"));
-    } else {
-      setSortBy(value);
-      setSortDirection("desc");
-    }
-  };
 
   return (
     <Card>
@@ -73,8 +49,8 @@ export function TransactionsTable({
         />
 
         <p aria-live="polite" className="text-sm text-muted-foreground">
-          {filteredTransactions.length}
-          {filteredTransactions.length === 1 ? "transaction" : "transactions"}
+          {transactions.length}
+          {transactions.length === 1 ? " transaction" : " transactions"}
         </p>
 
         <div className="overflow-x-auto">
@@ -98,7 +74,7 @@ export function TransactionsTable({
                         ? `Sorted by date, currently ${sortDirection === "desc" ? "newest first" : "oldest first"}`
                         : "Sort by date"
                     }
-                    onClick={() => handleClickSort("date")}
+                    onClick={() => handleSortChange("date")}
                   >
                     Date
                     {sortBy === "date" ? (
@@ -127,7 +103,7 @@ export function TransactionsTable({
                         ? `Sorted by amount, currently ${sortDirection === "desc" ? "highest first" : "lowest first"}`
                         : "Sort by amount"
                     }
-                    onClick={() => handleClickSort("amount")}
+                    onClick={() => handleSortChange("amount")}
                   >
                     Amount
                     {sortBy === "amount" ? (
@@ -152,8 +128,8 @@ export function TransactionsTable({
                     No transactions yet.
                   </TableCell>
                 </TableRow>
-              ) : sortedTransactions.length > 0 ? (
-                sortedTransactions.map((transaction) => (
+              ) : transactions.length > 0 ? (
+                transactions.map((transaction) => (
                   <TableRow key={transaction.id}>
                     <TableCell className="font-medium">
                       <Button

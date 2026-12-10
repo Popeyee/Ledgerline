@@ -1,11 +1,17 @@
 import { useRouter } from "next/navigation";
-import { StatusFilter, TransactionStatus } from "../types/transactionTypes";
+import { StatusFilter } from "../types/transactionTypes";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-
-function isValidStatus(value: string | null): value is TransactionStatus {
-  return value === "Completed" || value === "Pending" || value === "Failed";
-}
+import {
+  isValidDirection,
+  isValidSortBy,
+  isValidStatus,
+} from "../utils/transaction-validation";
+import {
+  directionSchema,
+  sortSchema,
+  statusSchema,
+} from "../schemas/transaction-query-schema";
 
 export function useTransactionFilters() {
   const router = useRouter();
@@ -14,13 +20,29 @@ export function useTransactionFilters() {
 
   const urlSearch = searchParams.get("search") ?? "";
   const urlStatus = searchParams.get("status");
+  const urlSortBy = searchParams.get("sortBy");
+  const urlDirection = searchParams.get("direction");
+  const sortBy = sortSchema.parse(urlSortBy);
+  const sortDirection = directionSchema.parse(urlDirection);
+  const statusFilter = statusSchema.parse(urlStatus);
 
-  const statusFilter: StatusFilter = isValidStatus(urlStatus)
-    ? urlStatus
-    : "All";
+  function handleSortChange(value: "date" | "amount") {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (value === sortBy) {
+      params.set("direction", sortDirection === "desc" ? "asc" : "desc");
+    } else {
+      params.set("sortBy", value);
+      params.set("direction", "desc");
+    }
+    params.delete("page");
+    const query = params.toString();
+    const currentUrl = query ? `${pathname}?${query}` : pathname;
+    router.push(currentUrl);
+  }
 
   useEffect(() => {
-    if (urlStatus === null || isValidStatus(urlStatus)) {
+    if (urlStatus === null || statusSchema.safeParse(urlStatus)) {
       return;
     }
 
@@ -56,6 +78,7 @@ export function useTransactionFilters() {
       const params = new URLSearchParams(searchParams.toString());
 
       const normalizedSearch = nextSearch.trim();
+      params.delete("page");
 
       if (normalizedSearch) {
         params.set("search", normalizedSearch);
@@ -83,7 +106,6 @@ export function useTransactionFilters() {
     [pathname, router, searchParams],
   );
 
-  // Debounce changes to the search input before updating the URL.
   useEffect(() => {
     if (searchInput === urlSearch) return;
 
@@ -120,8 +142,11 @@ export function useTransactionFilters() {
     searchInput,
     statusFilter,
     urlSearch,
+    sortBy,
+    sortDirection,
     handleSearchChange,
     handleStatusChange,
     handleClearFilters,
+    handleSortChange,
   };
 }

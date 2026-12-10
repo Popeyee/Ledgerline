@@ -1,10 +1,7 @@
-import type { StatusFilter, Transaction } from "../types/transactionTypes";
-
-type FilterTransactionsProps = {
-  transactions: Transaction[];
-  urlSearch: string;
-  statusFilter: StatusFilter;
-};
+import type {
+  FilterTransactionsProps,
+  Transaction,
+} from "../types/transactionTypes";
 
 export function filterTransactions({
   transactions,

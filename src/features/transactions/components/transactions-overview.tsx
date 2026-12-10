@@ -1,10 +1,12 @@
 "use client";
-
+import "@/features/transactions/schemas/transaction-query-schema";
 import { Suspense, useState } from "react";
 import { TransactionsTable } from "./transactions-table";
 import TransactionDetailSheet from "./transaction-detail-sheet";
 import type { TransactionsOverviewProps } from "../types/transactionTypes";
 import LoadingPage from "@/app/(dashboard)/transactions/loading";
+import { TransactionPagination } from "./transaction-pagination";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const TransactionsOverview = ({ transactions }: TransactionsOverviewProps) => {
   const [selectedTransactionId, setSelectedTransactionId] = useState<
@@ -18,6 +20,20 @@ const TransactionsOverview = ({ transactions }: TransactionsOverviewProps) => {
   const handleOnClickTransaction = (transactionId: string) => {
     setSelectedTransactionId(transactionId);
   };
+
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const currentpage = transactions.pagination.page;
+  const totalPages = transactions.pagination.totalPages;
+
+  const handleOnPageChange = (page: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", `${page}`);
+    const nextUrl = `${pathname}?${params.toString()}`;
+    router.push(nextUrl, { scroll: false });
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-2">
@@ -33,6 +49,11 @@ const TransactionsOverview = ({ transactions }: TransactionsOverviewProps) => {
           onClickTransaction={handleOnClickTransaction}
         />
       </Suspense>
+      <TransactionPagination
+        page={currentpage}
+        totalPages={totalPages}
+        onPageChange={handleOnPageChange}
+      />
 
       <TransactionDetailSheet
         open={selectedTransactionId ? true : false}

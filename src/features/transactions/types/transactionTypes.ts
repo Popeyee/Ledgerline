@@ -60,7 +60,23 @@ export type PaginatedTransactionsResult = {
   pagination: PaginationMetadata;
 };
 
-export type GetTransactionParams = {
+export type GetTransactionsParams = {
   page: number;
   pageSize: number;
+  urlSearch: string;
+  statusFilter: StatusFilter;
+  sortBy: "date" | "amount";
+  direction: "asc" | "desc";
+};
+
+export type TransactionPaginationProps = {
+  page: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+};
+
+export type FilterTransactionsProps = {
+  transactions: Transaction[];
+  urlSearch: string;
+  statusFilter: StatusFilter;
 };
